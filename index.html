@@ -15,6 +15,30 @@
 .stage .photo-avatar.sleep{bottom:4%;transform:translateX(-50%) scale(.82)}
 .stage .photo-avatar.bath{filter:drop-shadow(0 0 15px #bcecff) drop-shadow(0 10px 12px #100d1c66)}
 @media(max-width:800px){.stage .photo-avatar{width:clamp(180px,54%,300px);max-height:84%;bottom:5%}}
+
+/* 2D illustrated game world + photographic character cutout */
+.stage{background:linear-gradient(180deg,#c8b9e8 0%,#f2c9dc 56%,#d6a8c2 100%);}
+.room{opacity:1;perspective:none;background:linear-gradient(180deg,#c8b9e8 0%,#e9c9e2 65%,#c18da9 65%,#a97891 100%);}
+.wall{left:0;right:0;top:0;height:68%;border:0;border-bottom:12px solid #8e6e91;border-radius:0;background:linear-gradient(135deg,#d9c9ef,#b9a9d8);box-shadow:inset 0 -18px 35px #765e9255;transform:none;}
+.floor{left:0;right:0;bottom:0;height:33%;transform:none;transform-origin:initial;background:repeating-linear-gradient(90deg,#bd8ca2 0 3px,#c999ad 3px 90px);box-shadow:inset 0 12px 30px #78516a44;}
+.window{top:12%;left:10%;width:25%;height:28%;border:9px solid #f8e9ef;border-radius:8px;background:linear-gradient(145deg,#8ecdf1,#f8d7e8 58%,#ffe4b2);box-shadow:0 8px 20px #65507955;}
+.furniture{filter:drop-shadow(0 10px 8px #553d5844)}
+.sofa{right:10%;bottom:23%;width:40%;height:20%;background:#a67cb2;border:8px solid #d6b7dc;border-radius:22px;}
+.bed{right:10%;bottom:24%;width:42%;height:18%;background:#b49bd8;border:8px solid #f4e4f2;border-radius:18px;}
+.kitchen{right:8%;bottom:24%;width:45%;height:23%;background:linear-gradient(#d5c6d9 0 30%,#967b9b 30%);border:7px solid #f0dce5;border-radius:10px;}
+.tub{right:10%;bottom:22%;width:44%;height:23%;background:linear-gradient(#e3f8ff,#8ac9df);border:11px solid #fff0f4;border-radius:40% 40% 18px 18px;}
+.arcade{right:12%;bottom:22%;width:22%;height:42%;background:linear-gradient(90deg,#43336e,#8c68b5);border:7px solid #c7a8f0;border-radius:16px;}
+.garden{background:linear-gradient(#a8d7eb 0 55%,#76ad78 55%)}.garden .wall{background:linear-gradient(#a8d7eb,#d9e8d3);border:0}.garden .floor{background:repeating-linear-gradient(90deg,#70a96f 0 3px,#80b87d 3px 90px)}
+.avatar.photo-avatar{position:absolute;z-index:5;left:50%;bottom:8%;width:auto;height:74%;max-height:490px;max-width:70%;object-fit:contain;object-position:center bottom;transform:translateX(-50%);filter:drop-shadow(0 12px 12px #35243e55);transition:left .55s,bottom .45s;pointer-events:none;}
+.avatar.photo-avatar.eat{animation:photo-bob .42s ease-in-out infinite alternate;}
+.avatar.photo-avatar.happy{animation:photo-hop .55s ease-in-out infinite alternate;}
+.avatar.photo-avatar.sleep{height:55%;bottom:8%;transform:translateX(-50%) rotate(72deg) scale(.8);transform-origin:bottom center;}
+.avatar.photo-avatar.bath{filter:drop-shadow(0 0 15px #bcecff) drop-shadow(0 10px 8px #35243e44);}
+@keyframes photo-bob{from{transform:translateX(-50%) translateY(0)}to{transform:translateX(-50%) translateY(-9px)}}
+@keyframes photo-hop{from{transform:translateX(-50%) translateY(0) rotate(-2deg)}to{transform:translateX(-50%) translateY(-24px) rotate(2deg)}}
+@media(max-width:800px){.avatar.photo-avatar{height:70%;max-height:390px;bottom:8%;max-width:78%}}
+@media(max-width:440px){.avatar.photo-avatar{height:68%;max-height:350px;bottom:7%;max-width:82%}}
+
 </style>
 </head>
 <body>
@@ -23,7 +47,7 @@
 <div class="layout">
 <main class="stage">
 <div class="scene-label" id="roomTitle">🛋️ Wohnzimmer</div><div class="scene-tip">Tippe auf Aktionen oder Zimmer</div>
-<canvas class="three-scene" id="threeScene" aria-label="Interaktive dreidimensionale Spielwelt"></canvas><div class="room" id="roomScene"><div class="wall"></div><div class="window"></div><div class="floor"></div><div class="furniture sofa" id="furniture"></div><div class="plant">🪴</div></div>
+<div class="room" id="roomScene"><div class="wall"></div><div class="window"></div><div class="floor"></div><div class="furniture sofa" id="furniture"></div><div class="plant">🪴</div></div>
 <img class="avatar photo-avatar" id="avatar" src="girlfriend-character.png" alt="Dein 2D-Spielcharakter" draggable="false">
 </main>
 <aside class="side">
@@ -46,9 +70,9 @@ function save(){s.last=Date.now();localStorage.setItem('mgt-save',JSON.stringify
 function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1900)}
 function renderNeeds(){ $('needs').innerHTML=Object.entries(s.needs).map(([k,v])=>`<div class="need"><span>${({Hunger:'🍽️ Hunger',Durst:'💧 Durst',Sauberkeit:'🫧 Sauber',Glück:'💗 Glück',Energie:'⚡ Energie',Gesundheit:'🌿 Gesund',Spaß:'🎮 Spaß'})[k]}</span><div class="bar"><div class="fill" style="width:${Math.max(0,Math.min(100,v))}%;background:${v<25?'linear-gradient(90deg,#f36b76,#ffb36b)':''}"></div></div><strong>${Math.round(v)}</strong></div>`).join('')}
 function renderRooms(){$('rooms').innerHTML=rooms.map(([id,ico,name])=>`<button class="room-btn ${current===id?'active':''}" onclick="goRoom('${id}')">${ico} ${name}</button>`).join('')}
-function scene(){if(window.setThreeRoom)window.setThreeRoom(current);let [id,ico,name]=rooms.find(r=>r[0]===current);$('roomTitle').textContent=ico+' '+name;let room=$('roomScene');room.className='room '+current;let f=$('furniture');f.className='furniture '+({living:'sofa',bed:'bed',kitchen:'kitchen',bathroom:'tub',garden:'',arcade:'arcade'}[current]);f.style.display=current==='garden'?'none':'';document.querySelector('.window').style.display=current==='garden'?'none':'';document.querySelector('.plant').textContent=current==='garden'?'🌳🌼🌷':'🪴';$('avatar').className='avatar'+(sleeping?' sleep':'');renderRooms()}
+function scene(){let [id,ico,name]=rooms.find(r=>r[0]===current);$('roomTitle').textContent=ico+' '+name;let room=$('roomScene');room.className='room '+current;let f=$('furniture');f.className='furniture '+({living:'sofa',bed:'bed',kitchen:'kitchen',bathroom:'tub',garden:'',arcade:'arcade'}[current]);f.style.display=current==='garden'?'none':'';document.querySelector('.window').style.display=current==='garden'?'none':'';document.querySelector('.plant').textContent=current==='garden'?'🌳🌼🌷':'🪴';$('avatar').className='avatar'+(sleeping?' sleep':'');renderRooms()}
 function goRoom(id){if(sleeping&&id!=='bed'){toast('Sie schläft gerade 😴');return}current=id;scene();if(window.setThreeRoom)window.setThreeRoom(id)}
-function animate(kind){let a=$('avatar');a.className='avatar '+kind;clearTimeout(actionTimer);actionTimer=setTimeout(()=>{a.className='avatar'+(sleeping?' sleep':'')},1800)}
+function animate(kind){let a=$('avatar');a.className='avatar photo-avatar '+kind;clearTimeout(actionTimer);actionTimer=setTimeout(()=>{a.className='avatar photo-avatar'+(sleeping?' sleep':'')},1800)}
 function change(k,n){s.needs[k]=Math.max(0,Math.min(100,s.needs[k]+n))}
 function act(type){if(sleeping&&type!=='sleep'){toast('Lass sie erst aufwachen 💗');return}
 if(type==='feed'){current='kitchen';change('Hunger',22);change('Glück',4);change('Spaß',3);animate('eat');toast('Mmmh, das schmeckt! 🍓')}
@@ -80,44 +104,6 @@ let elapsed=Math.min(720,(Date.now()-(s.last||Date.now()))/60000);if(elapsed>0){
 renderNeeds();renderRooms();scene();$('coins').textContent=s.coins;$('level').textContent=s.level;setInterval(tick,60000);
 </script>
 
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
-const canvas=document.getElementById('threeScene');
-try {
- const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,1.7)); renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
- const scene=new THREE.Scene(); scene.background=new THREE.Color(0x77718d); scene.fog=new THREE.Fog(0x77718d,13,28);
- const camera=new THREE.PerspectiveCamera(42,1,.1,80); camera.position.set(0,5.4,10.8); camera.lookAt(0,1.4,0);
- scene.add(new THREE.HemisphereLight(0xffe6f4,0x55516f,2)); const key=new THREE.DirectionalLight(0xffe1c8,3.2);key.position.set(-4,8,5);key.castShadow=true;scene.add(key);
- const mat=(color,rough=.8)=>new THREE.MeshStandardMaterial({color,roughness:rough});
- const floor=new THREE.Mesh(new THREE.BoxGeometry(13,.25,10),mat(0x806b7e));floor.position.y=-.13;floor.receiveShadow=true;scene.add(floor);
- const back=new THREE.Mesh(new THREE.BoxGeometry(13,6,.25),mat(0x766c91));back.position.set(0,2.8,-5);scene.add(back);
- const left=new THREE.Mesh(new THREE.BoxGeometry(.25,6,10),mat(0x645b7b));left.position.set(-6.5,2.8,0);scene.add(left);
- const windowFrame=new THREE.Mesh(new THREE.BoxGeometry(2.5,2,.22),mat(0xf1d9cf));windowFrame.position.set(-3.3,3.3,-4.78);scene.add(windowFrame);
- const pane=new THREE.Mesh(new THREE.BoxGeometry(2.22,1.72,.1),new THREE.MeshStandardMaterial({color:0x9bd5ed,emissive:0x416b88,emissiveIntensity:.3}));pane.position.set(-3.3,3.3,-4.63);scene.add(pane);
- const avatar=new THREE.Group();scene.add(avatar);avatar.visible=false; // Der Foto-Avatar aus dem HTML ist der sichtbare Spielcharakter.
- const skin=mat(0xe9b39a),shirt=mat(0xf4f0ef),hair=mat(0x80584c),dark=mat(0x33262b),pants=mat(0x514b64),white=mat(0xfff9f4);
- function sphere(parent,r,pos,m,scale){let o=new THREE.Mesh(new THREE.SphereGeometry(r,24,18),m);o.position.set(...pos);if(scale)o.scale.set(...scale);o.castShadow=true;parent.add(o);return o}
- function limb(parent,a,b,r1,r2,m){let d=new THREE.Vector3(...b).sub(new THREE.Vector3(...a));let o=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,d.length(),14),m);o.position.copy(new THREE.Vector3(...a).add(new THREE.Vector3(...b)).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());o.castShadow=true;parent.add(o);return o}
- sphere(avatar,.57,[0,2.55,0],skin,[.83,1.03,.72]);
- sphere(avatar,.63,[0,3.03,-.05],hair,[1.02,.52,.86]);
- // parted front fringe and side locks
- sphere(avatar,.28,[-.34,3.1,.48],hair,[.55,.48,.42]);sphere(avatar,.28,[.34,3.1,.48],hair,[.55,.48,.42]);
- sphere(avatar,.055,[-.25,2.68,.61],dark,[1,.65,.6]);sphere(avatar,.055,[.25,2.68,.61],dark,[1,.65,.6]);
- sphere(avatar,.07,[0,2.48,.65],skin,[.6,1.3,.7]);
- sphere(avatar,.18,[-.16,2.37,.64],dark,[1,.4,.55]);sphere(avatar,.18,[.16,2.37,.64],dark,[1,.4,.55]);
- sphere(avatar,.48,[0,1.35,0],shirt,[1.05,1.1,.7]);
- limb(avatar,[-.38,1.75,0],[-.7,.7,.1],.15,.12,skin);limb(avatar,[.38,1.75,0],[.7,.7,.1],.15,.12,skin);
- limb(avatar,[-.2,.65,0],[-.25,.05,0],.18,.15,pants);limb(avatar,[.2,.65,0],[.25,.05,0],.18,.15,pants);
- sphere(avatar,.22,[-.25,.03,.13],white,[1.2,.5,1.5]);sphere(avatar,.22,[.25,.03,.13],white,[1.2,.5,1.5]);
- const cross= new THREE.Group();limb(cross,[0,1.85,.56],[0,1.55,.56],.025,.025,mat(0xc9c9d4,.3));limb(cross,[-.1,1.72,.56],[.1,1.72,.56],.025,.025,mat(0xc9c9d4,.3));avatar.add(cross);
- const props=new THREE.Group();scene.add(props);
- function box(parent,w,h,d,x,y,z,color){let o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
- function setRoom3d(id){while(props.children.length)props.remove(props.children[0]);let c={living:0x9a789f,bed:0x9d8bc3,kitchen:0xb6a4ad,bathroom:0x91c6d6,garden:0x77a86d,arcade:0x7455a0}[id]||0x9a789f;floor.material=mat(c);if(id==='bed'){box(props,3,.65,2.2,2,.45,-2,0xd4b9dc);box(props,2.6,.18,1.8,2,.85,-2,0xf5e7f2)}else if(id==='kitchen'){box(props,4,1.3,.8,2,.7,-3,0x927c89);box(props,4,.15,1,2,1.4,-3,0xe3d3d8)}else if(id==='bathroom'){let tub=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.1,.65,32),mat(0xeaf6fa));tub.position.set(2,.35,-2);props.add(tub)}else if(id==='garden'){for(let i=0;i<5;i++){let trunk=new THREE.Mesh(new THREE.CylinderGeometry(.12,.18,1.2,10),mat(0x785440));trunk.position.set(-4+i*2,.6,-3);props.add(trunk);sphere(props,.8,[-4+i*2,1.7,-3],mat(0x5d9b69));}}else if(id==='arcade'){box(props,1.5,3,.8,2,1.5,-3,0x6a4aa0);box(props,1.1,.8,.1,2,2.1,-2.55,0x8fe6ed)}else{box(props,3,1.2,1.1,2,.65,-2,0x98769f);box(props,3.2,.25,1.2,2,1.3,-2,0xd1a9c5)} }
- setRoom3d('living');let targetX=0,clock=new THREE.Clock();
- function resize(){let r=canvas.getBoundingClientRect();renderer.setSize(Math.max(1,r.width),Math.max(1,r.height),false);camera.aspect=r.width/Math.max(1,r.height);camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(canvas);resize();
- function loop(){requestAnimationFrame(loop);let t=clock.getElapsedTime();avatar.position.x+=(targetX-avatar.position.x)*.04;avatar.position.y=Math.sin(t*2)*.025;avatar.rotation.y=Math.sin(t*.7)*.07;renderer.render(scene,camera)}loop();
- window.setThreeRoom=id=>{setRoom3d(id);targetX=id==='garden'?-1:id==='bathroom'?1:0;camera.position.set(id==='garden'?1:0,5.4,10.8);camera.lookAt(0,1.4,0)};
-} catch(e){console.warn('3D rendering unavailable; CSS scene remains active.',e)}
-</script>
+
 
 </body></html>

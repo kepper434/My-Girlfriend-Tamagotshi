@@ -66,6 +66,14 @@
 .happy .brow,.wake .brow{transform:translateY(-7px)}
 .eat #snack,.drink #snack{display:inline;animation:bite .9s infinite}@keyframes bite{50%,70%{transform:translate(0,-118px)}}
 .wardrobe-prev{display:block;height:190px;margin:auto}.chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}.chips button{background:#39344f;border-radius:11px;padding:10px 12px}.chips button.on{background:#946a9c;outline:2px solid #ffc0dc}
+.ov{display:none;position:absolute;left:50%;bottom:0;translate:-50% 0;transform-origin:50% 100%}.photo .ov{display:block}
+.hero .ov i{position:absolute;font-style:normal;line-height:1;translate:-50% -50%;left:51%}
+#pf{display:none;top:75%}.eat #pf,.drink #pf{display:block;animation:feed .9s ease-in infinite}
+@keyframes feed{0%{top:75%;scale:1}65%{top:33%;scale:1}100%{top:33%;scale:0}}
+.sleep .ov:after{content:"💤";position:absolute;right:8%;top:5%;font-size:40px;animation:idle 1.5s infinite}
+.bath .ov:after{content:"🫧 🫧 🫧 🫧";position:absolute;left:10%;right:10%;bottom:12%;font-size:42px;text-align:center;animation:jumpy .7s infinite alternate}
+.hero.photo.eat .body{animation:nom .45s ease-in-out infinite alternate}@keyframes nom{to{transform:translateY(7px) rotate(2deg) scale(1.02,.97)}}
+.hero.photo.happy .body{animation:dance .8s ease-in-out infinite}@keyframes dance{25%{transform:translateY(-24px) rotate(-6deg)}50%{transform:none}75%{transform:translateY(-24px) rotate(6deg)}}
 </style>
 </head>
 <body>
@@ -98,7 +106,7 @@
 <g id="a-Brille" display="none"><path d="M100 122h44v22q-22 14-44 0zM156 122h44v22q-22 14-44 0z" fill="#222" opacity=".88"/><path d="M82 128h136" stroke="#222" stroke-width="5"/></g>
 <g id="a-Kroenchen" display="none"><path d="M105 62l-5-48 28 25 22-33 22 33 28-25-5 48z" fill="#ffd34d" stroke="#c99a1d" stroke-width="3"/></g>
 <g id="a-Schleife" display="none" fill="#ff6fae"><path d="M195 62l-30-18v36zM195 62l30-18v36z"/><circle cx="195" cy="62" r="9"/></g></g>
-<text id="snack" x="128" y="330" font-size="46" display="none">🍓</text></svg></div><button class="look" id="look" onclick="toggleLook()"></button>
+<text id="snack" x="128" y="330" font-size="46" display="none">🍓</text></svg><div class="body ov" id="ov"><i id="pa"></i><i id="pf"></i></div></div><button class="look" id="look" onclick="toggleLook()"></button>
 </main>
 <aside class="side">
 <section class="panel needs-panel"><h3>💗 IHRE BEDÜRFNISSE</h3><div id="needs"></div></section>
@@ -123,9 +131,9 @@ function renderRooms(){$('rooms').innerHTML=rooms.map(([id,ico,name])=>`<button 
 function scene(){let [id,ico,name]=rooms.find(r=>r[0]===current);$('roomTitle').textContent=ico+' '+name;let room=$('roomScene');room.className='room '+current;let f=$('furniture');f.className='furniture '+({living:'sofa',bed:'bed',kitchen:'kitchen',bathroom:'tub',garden:'',arcade:'arcade'}[current]);f.style.display=current==='garden'?'none':'';document.querySelector('.window').style.display=current==='garden'?'none':'';document.querySelector('.plant').textContent=current==='garden'?'🌳🌼🌷':'🪴';if(!actionTimer)pose();renderRooms()}
 function goRoom(id){if(sleeping&&id!=='bed'){toast('Sie schläft gerade 😴');return}current=id;scene();if(window.setThreeRoom)window.setThreeRoom(id)}
 const FX={eat:['🍓','😋'],drink:['🥤','💧'],bath:['🫧','🫧','🛁'],sleep:['💤','🌙'],wake:['☀️','✨'],happy:['🎀','⭐'],hug:['💞','💗'],sad:['💢']};
-function pose(k){$('avatar').className='hero '+(s.look==='photo'?'photo ':'')+(k||(sleeping?'sleep':''))}
+function pose(k){setTimeout(fit);$('avatar').className='hero '+(s.look==='photo'?'photo ':'')+(k||(sleeping?'sleep':''))}
 function burst(list){for(let i=0;i<7;i++){const e=document.createElement('span');e.className='fx';e.textContent=list[i%list.length];e.style.cssText=`left:${Math.random()*85}%;top:${25+Math.random()*50}%;animation-delay:${i*.12}s`;$('avatar').append(e);setTimeout(()=>e.remove(),2600)}}
-function animate(k,food){$('snack').textContent=food||(k==='drink'?'🥤':'🍓');clearTimeout(actionTimer);pose(k);burst(FX[k]||FX.happy);actionTimer=setTimeout(()=>{actionTimer=null;pose()},2200)}
+function animate(k,food){$('pf').textContent=$('snack').textContent=food||(k==='drink'?'🥤':'🍓');clearTimeout(actionTimer);pose(k);burst(FX[k]||FX.happy);actionTimer=setTimeout(()=>{actionTimer=null;pose()},2200)}
 function change(k,n){s.needs[k]=Math.max(0,Math.min(100,s.needs[k]+n))}
 function act(type){if(sleeping&&type!=='sleep'){toast('Lass sie erst aufwachen 💗');return}
 if(type==='feed'){current='kitchen';change('Hunger',22);change('Glück',4);change('Spaß',3);animate('eat');toast('Mmmh, das schmeckt! 🍓')}
@@ -148,13 +156,16 @@ function giveFood(i){let f=foods[i];if(s.coins<f[3])return toast('Nicht genug Co
 function buy(i){let x=[['Teddybär',50],['Blumenstrauß',35],['Design-Sofa',90],['Rosa Schleife',40],['Zimmerpflanze',30],['Krönchen',120]][i];if(s.owned.includes(x[0]))return toast('Schon im Inventar!');if(s.coins<x[1])return toast('Nicht genug Coins!');s.coins-=x[1];s.owned.push(x[0]);save();animate('happy');$('coins').textContent=s.coins;toast(x[0]+' gekauft!');closeModal()}
 const OUT={Standard:'#f1ece8',Hoodie:'#ee79a8',Anzug:'#2c3150',Pyjama:'#6d63b8',Sport:'#2e9e83'};
 const ACC={Keins:null,Cap:null,Brille:null,Schleife:'Rosa Schleife',Kroenchen:'Krönchen'};
+function fit(){const c=$('avatar'),w=Math.min(c.clientWidth,c.clientHeight*.75),o=$('ov'),a=$('pa');o.style.width=w+'px';o.style.height=w/.75+'px';
+const P={Cap:['🧢',7,.4],Brille:['🕶️',22,.31],Kroenchen:['👑',2,.3],Schleife:['🎀',9,.2]}[s.acc];a.textContent=P?P[0]:'';if(P){a.style.top=P[1]+'%';a.style.fontSize=w*P[2]+'px';a.style.left=s.acc==='Schleife'?'68%':'52%'}$('pf').style.fontSize=w*.13+'px'}
+addEventListener('resize',()=>fit());
 function dress(){if(!OUT[s.outfit])s.outfit='Standard';s.acc=s.acc||'Keins';$('shirt').setAttribute('fill',OUT[s.outfit]);
 for(const k in OUT){const e=$('o-'+k);if(e)e.setAttribute('display',k===s.outfit?'inline':'none')}
 for(const k in ACC){const e=$('a-'+k);if(e)e.setAttribute('display',k===s.acc?'inline':'none')}
-$('look').textContent=s.look==='photo'?'🎨 Cartoon':'📷 Foto'}
+$('look').textContent=s.look==='photo'?'🎨 Cartoon':'📷 Foto';fit()}
 function figSrc(){return s.look==='photo'?$('heroImg').src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString($('toon')))}
 function renderWardrobe(){const chip=(t,on,fn)=>`<button class="${on?'on':''}" onclick="${fn}">${t}</button>`;
-$('wd').innerHTML=`<img class="wardrobe-prev" alt="Vorschau" src="${figSrc()}">`+(s.look==='photo'?'<p>Outfits gibt es für die Cartoon-Figur.</p><button class="action" onclick="toggleLook();renderWardrobe()">Zum Cartoon wechseln</button>':
+$('wd').innerHTML=`<img class="wardrobe-prev" alt="Vorschau" src="${figSrc()}">`+(s.look==='photo'?'<h3>Accessoires</h3><div class="chips">'+Object.keys(ACC).map(k=>chip((ACC[k]&&!s.owned.includes(ACC[k])?'🔒 ':'')+k.replace('oe','ö'),s.acc===k,`accessory('${k}')`)).join('')+'</div><p>Kleidung gibt es für die Cartoon-Figur.</p><button class="action" onclick="toggleLook();renderWardrobe()">Zum Cartoon wechseln</button>':
 '<h3>Kleidung</h3><div class="chips">'+Object.keys(OUT).map(k=>chip(k,s.outfit===k,`outfit('${k}')`)).join('')+'</div><h3>Accessoires</h3><div class="chips">'+Object.keys(ACC).map(k=>chip((ACC[k]&&!s.owned.includes(ACC[k])?'🔒 ':'')+k.replace('oe','ö'),s.acc===k,`accessory('${k}')`)).join('')+'</div>')}
 function outfit(x){s.outfit=x;dress();save();animate('happy');renderWardrobe()}
 function accessory(x){if(ACC[x]&&!s.owned.includes(ACC[x]))return toast('Erst im Shop kaufen: '+ACC[x]);s.acc=x;dress();save();animate('happy');renderWardrobe()}

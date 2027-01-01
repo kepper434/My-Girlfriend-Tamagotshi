@@ -26,7 +26,30 @@ html,body{overscroll-behavior:none}button{min-height:44px}#card{overscroll-behav
 #fr{z-index:0;bottom:20%;height:64%;width:27%;filter:sepia(.12) brightness(.97);box-shadow:-9px 5px 0 -2px #8d97a3,-16px 14px 24px #0006}#fr:after{content:'';position:absolute;left:-18%;right:-4%;bottom:-10px;height:16px;border-radius:50%;background:#0005;z-index:-1}.stage.kit #hero{left:34%;width:70%}.closet .stage.kit #hero{left:36%}.stage.kit #prod{left:52%}
 #card.fridge{box-sizing:border-box;width:min(94vw,430px);max-height:86vh;overflow-y:auto;background:linear-gradient(160deg,#f6fafd,#cbd8e3);color:#1d2733;border:6px solid #98a7b5;border-radius:26px;animation:fin .35s}#card.fridge.out{animation:fin .22s reverse forwards}@keyframes fin{from{opacity:0;transform:scale(.85)}}#card.fridge button{background:#fff;color:#1d2733;border:1px solid #98a7b5;border-radius:12px;padding:8px}#card.fridge button.on{background:#25639f;color:#fff}#card.fridge .eat{background:#1d7a50;color:#fff}#card.fridge button:disabled{opacity:.4}.fh{display:flex;justify-content:space-between;font-size:20px;margin:10px 2px}.ft{display:flex;gap:8px}.ft button{flex:1}.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.fg>div{display:flex;flex-direction:column;gap:5px;min-width:0;text-align:center;padding:8px;border-radius:16px;background:#fff;box-shadow:0 3px 0 #9fb3c4,0 6px 10px #0002}#card .fg img{width:84px;height:84px;margin:auto}
 .stage.zz:after{content:'💤';position:absolute;top:14%;right:14%;font-size:46px;animation:zz 2s ease-in-out infinite alternate}@keyframes zz{to{translate:0 -18px;opacity:.5}}#morning{position:absolute;top:12%;left:0;right:0;text-align:center;font-size:24px;color:#fff;text-shadow:0 2px 8px #000}
-</style></head><body><div class="app"><header><span>My Girlfriend Tamagotshi</span><span>🪙 <span id="coins"></span> ⭐ <span id="level"></span></span></header>
+
+/* Auswählbare, hochwertige Spiel-Designs */
+:root{--accent:#ff6fae;--accent2:#8b6dff;--surface:#2d2450;--nav:#2a2247e6;--glow:#ff6fae55}
+body[data-theme="ocean"]{background:radial-gradient(120% 70% at 50% 0,#176b82,#071a2c 72%) fixed;color:#f2fcff;--accent:#48d6e8;--accent2:#3978ff;--surface:#12394c;--nav:#0d3448eF;--glow:#48d6e855}
+body[data-theme="sunset"]{background:radial-gradient(120% 70% at 50% 0,#a34a58,#24162e 72%) fixed;color:#fff8f1;--accent:#ff9c62;--accent2:#dc5d91;--surface:#51283e;--nav:#42243beF;--glow:#ff9c6255}
+body[data-theme="forest"]{background:radial-gradient(120% 70% at 50% 0,#3d765c,#101f20 72%) fixed;color:#f4fff5;--accent:#9ad47b;--accent2:#2caa91;--surface:#203f35;--nav:#1b3c32ed;--glow:#9ad47b55}
+body[data-theme="midnight"]{background:radial-gradient(120% 70% at 50% 0,#34436d,#090d1d 72%) fixed;color:#f5f7ff;--accent:#83a8ff;--accent2:#9c7bff;--surface:#1c2544;--nav:#17213eeF;--glow:#83a8ff55}
+body[data-theme="cream"]{background:radial-gradient(120% 70% at 50% 0,#f1d9c0,#9c786c 78%) fixed;color:#34251f;--accent:#bd7653;--accent2:#d5a45e;--surface:#f7e8d8;--nav:#f4e3d2ee;--glow:#bd765355}
+body[data-theme="cyber"]{background:radial-gradient(120% 70% at 50% 0,#34205e,#080817 72%) fixed;color:#f7f1ff;--accent:#40f0cf;--accent2:#f14dce;--surface:#21163e;--nav:#1b1239ed;--glow:#40f0cf66}
+body[data-theme="rose"]{background:radial-gradient(120% 70% at 50% 0,#a85c83,#29152f 72%) fixed;color:#fff5fb;--accent:#ff9fc9;--accent2:#b68cff;--surface:#4a2548;--nav:#3c1f3bea;--glow:#ff9fc955}
+body[data-theme] .stage{box-shadow:0 20px 55px #0007,0 0 0 1px var(--glow)}
+body[data-theme] nav{background:var(--nav);border:1px solid #ffffff20;box-shadow:0 12px 35px #0004}
+body[data-theme] #card{background:linear-gradient(155deg,var(--surface),color-mix(in srgb,var(--surface),#080812 35%));border:1px solid #ffffff20}
+body[data-theme] button.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 5px 16px var(--glow)}
+#themeBtn{width:42px;height:42px;padding:0;border-radius:14px;font-size:19px;background:linear-gradient(135deg,#ffffff22,#ffffff08);border:1px solid #ffffff35}
+.theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.theme-choice{min-height:84px;text-align:left;padding:10px;border-radius:17px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.theme-choice strong{font-size:13px}.theme-choice small{opacity:.8;font-size:10px}
+.theme-swatch{display:flex;gap:5px}.theme-swatch i{width:25px;height:9px;border-radius:8px;display:block}
+#closet .item{border-radius:14px;background:linear-gradient(155deg,#ffffff1c,#ffffff08);border:1px solid #ffffff25;min-height:104px}
+#closet .item img{width:58px;height:58px;filter:drop-shadow(0 5px 4px #0004)}
+#closet h3{margin:18px 2px 8px;font-size:16px;letter-spacing:.2px}
+@media(min-width:520px){#closet .grid{grid-template-columns:repeat(4,1fr)}}
+</style></head><body><div class="app"><header><span>My Girlfriend Tamagotshi</span><button id="themeBtn" onclick="themes()" aria-label="Design wechseln">🎨</button><span>🪙 <span id="coins"></span> ⭐ <span id="level"></span></span></header>
 <div class="stage" id="stage"><svg id="room" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"></svg><div id="hero"><canvas id="fig" width="473" height="353"></canvas><svg id="acc" viewBox="0 0 473 353"></svg></div><img id="scene" alt=""><img id="prod" alt=""><div id="doors"><i></i><i></i></div><button id="pet" onclick="petMenu()" aria-label="Zum Haustier"></button></div>
 <div class="row" id="rooms"></div><div id="closet"></div><div class="needs" id="needs"></div><div class="row" id="acts"></div></div>
 <nav><button onclick="if(inCloset)leave();go('kitchen')"><b>🧊</b>Küche</button><button onclick="games()"><b>🕹️</b>Spiele</button><button onclick="soccer()"><b>⚽</b>Fußball</button><button onclick="wardrobe()"><b>👗</b>Outfits</button><button onclick="petMenu()"><b>🐾</b>Haustier</button></nav>
@@ -61,7 +84,19 @@ for(let n=212*473*4;n<p.length;n+=4){const mx=Math.max(p[n],p[n+1],p[n+2]),mn=Ma
 if(col.startsWith('#'))y.fillStyle=col;else{const q=document.createElement('canvas');q.width=q.height=14;const z=q.getContext('2d');z.fillStyle='#d9c4a0';z.fillRect(0,0,14,14);z.fillStyle='#b89c74';z.fillRect(0,0,5,14);z.fillRect(8,0,2,14);y.fillStyle=y.createPattern(q,'repeat')}
 y.fillRect(0,0,473,353);x.globalCompositeOperation='multiply';x.drawImage(l,0,0)}
 return a.c[id]=c}
-const extra=()=>{const n=s.cloth,col=n.includes('Hoodie')||n.includes('pulli')||n.includes('Pullover')||n.includes('Sweat');if(!col)return'';const f=CL[n].startsWith('#')?CL[n]:'#b89c74';return P('M186 206q56 52 116 0','none',`stroke="${f}" stroke-width="15" stroke-linecap="round"`)+P('M186 206q56 52 116 0','none','stroke="#0003" stroke-width="3"')+(n.includes('Hoodie')?P('M180 205q-25 25 12 55l30-18M308 205q25 25-12 55l-30-18',f,'stroke="#0004" stroke-width="3"')+P('M225 240v55M262 240v55','none','stroke="#ddd" stroke-width="5"'):'')};
+const extra=()=>{const n=s.cloth,col=CL[n],pullover=n.includes('Hoodie')||n.includes('pulli')||n.includes('Pullover')||n.includes('Sweat');if(!pullover)return'';const f=col&&col.startsWith('#')?col:'#d9c4a0';const dark='#0004',light='#ffffff55';let z='';
+// Stoffstruktur, saubere Säume und gerippte Bündchen – folgt dem Oberkörper-Frame.
+z+=P('M186 206q56 52 116 0','none',`stroke="${f}" stroke-width="18" stroke-linecap="round"`);
+z+=P('M186 206q56 52 116 0','none',`stroke="${light}" stroke-width="2.5" stroke-linecap="round"`);
+z+=P('M190 211q52 42 108 0','none',`stroke="${dark}" stroke-width="2" stroke-dasharray="3 4"`);
+z+=P('M193 215q-8 22-4 43M295 215q8 22 4 43','none',`stroke="${dark}" stroke-width="2"`);
+if(n.includes('Hoodie')){z+=P('M181 205q-22 17-8 45l29 13 14-18M307 205q22 17 8 45l-29 13-14-18',f,`stroke="${dark}" stroke-width="3"`);z+=P('M224 239q20 13 40 0l-2 34q-18 10-36 0z','#0002',`stroke="${light}" stroke-width="2"`);z+=P('M232 245v44M256 245v44','none','stroke="#eee9" stroke-width="2"');z+=C(244,260,3,'#ffffffaa')}
+else{z+=P('M218 207q26 20 52 0','none',`stroke="${dark}" stroke-width="4"`);z+=P('M220 207q24 16 48 0','none',`stroke="${light}" stroke-width="1.5"`)}
+z+=P('M202 284q42 14 84 0l-1 13q-41 13-82 0z',f,`stroke="${dark}" stroke-width="2"`);
+z+=P('M205 290q39 10 78 0','none',`stroke="${light}" stroke-width="2"`);
+// Kleines gewebtes Brustlabel als hochwertiges Detail.
+z+=R(266,236,17,12,'#ffffffaa',3)+`<text x="274.5" y="244.5" font-size="5" text-anchor="middle" fill="#333" font-weight="bold">MG</text>`;
+return z};
 const hats=()=>s.acc.map(k=>AC[k]?AC[k][1]:'').join('');
 function tick(now){const a=SP[anim];if(a.img.complete){let t=(now-t0)%a.du.reduce((p,q)=>p+q),i=0;while(t>a.du[i])t-=a.du[i++];const key=anim+i+s.cloth+s.acc;if(key!==last){last=key;const x=$('fig').getContext('2d');x.clearRect(0,0,473,353);x.drawImage(frame(anim,i),0,0);const[dx,dy]=a.off[i];$('acc').innerHTML=`<g transform="translate(${dx} ${dy})"><g transform="translate(0 20)">${extra()}</g>${hats()}</g>`}}requestAnimationFrame(tick)}
 const head=document.createElement('canvas');head.width=111;head.height=141;
@@ -123,9 +158,22 @@ Object.assign(AC,{Schlafmütze:[25,P('M166 62Q180-12 262 2T356 92L322 62Z','#3f6
 s.acc=s.acc.map(k=>k==='Mütze'?'Beanie':k);if(s.own.includes('Mütze'))s.own.push('Beanie');
 const HATS=['Cap','Beanie','Partyhut','Zylinder','Krone','Schlafmütze','Cap schwarz','Cap weiß','Weihnachtsmütze'];
 let inCloset=false;
+const THEMES={
+classic:{name:'Dreamy Violet',desc:'Softes Lila mit Pink-Glow',colors:['#ff6fae','#8b6dff','#2d2450']},
+ocean:{name:'Ocean Glass',desc:'Kühles Blau und Türkis',colors:['#48d6e8','#3978ff','#12394c']},
+sunset:{name:'Sunset Lounge',desc:'Warme Abendfarben',colors:['#ff9c62','#dc5d91','#51283e']},
+forest:{name:'Forest Calm',desc:'Natürliches Grün',colors:['#9ad47b','#2caa91','#203f35']},
+midnight:{name:'Midnight',desc:'Elegantes Nachtblau',colors:['#83a8ff','#9c7bff','#1c2544']},
+cream:{name:'Vanilla Studio',desc:'Helles warmes Premium-Design',colors:['#bd7653','#d5a45e','#f7e8d8']},
+cyber:{name:'Neon Cyber',desc:'Futuristisches Neon',colors:['#40f0cf','#f14dce','#21163e']},
+rose:{name:'Rose Dream',desc:'Rosé und Lavendel',colors:['#ff9fc9','#b68cff','#4a2548']}
+};
+function setTheme(k){if(!THEMES[k])return;s.theme=k;document.body.dataset.theme=k==='classic'?'':k;save();themes()}
+function themes(){const active=s.theme||'classic';open_('<h3>🎨 Spiel-Designs</h3><p style="opacity:.75;margin-top:-4px">Wähle deinen Look – die Einstellung bleibt gespeichert.</p><div class="theme-grid">'+Object.entries(THEMES).map(([k,v])=>`<button class="theme-choice ${active===k?'on':''}" onclick="setTheme('${k}')" style="background:linear-gradient(145deg,${v.colors[2]},${v.colors[2]}cc);border:1px solid ${v.colors[0]}88"><strong>${v.name}${active===k?' ✓':''}</strong><small>${v.desc}</small><span class="theme-swatch">${v.colors.map(c=>`<i style="background:${c}"></i>`).join('')}</span></button>`).join('')+'</div>')}
+if(s.theme)document.body.dataset.theme=s.theme==='classic'?'':s.theme;
 function wardrobe(){if(sleeping)return;shut();inCloset=true;go0('bed');$('room').innerHTML+=R(0,0,400,400,'#5b4568')+R(0,290,400,110,'#8c5f4a')+R(70,40,150,270,'#c9a227',70)+R(80,50,130,250,'#cfe9ff',62)+R(250,60,130,230,'#6b4232',8)+R(260,75,110,5,'#ddd')+[0,1,2,3].map(i=>R(266+i*26,80,22,90,['#ffa6c9','#6d9ee8','#eee','#333'][i],8)).join('');pose('idle');document.querySelector('.app').classList.add('closet');$('doors').style.display='block';$('doors').innerHTML='<i></i><i></i>';$('hero').className='walk';items()}
 function items(){const b=(k,type,price,on,pic)=>{const locked=price&&!s.own.includes(k);return`<button class="item ${on?'on':''}" ${locked&&s.coins<price?'disabled':''} onclick="pick('${k}','${type}')"><img src="${pic}" alt=""><small>${k}${locked?'<br>🪙 '+price:''}</small></button>`};
-const shirt=k=>svg(P('M20 8L4 18l7 16 7-4v28h28V30l7 4 7-16-16-10q-12 10-24 0z',CL[k]==='knit'?'#d9c4a0':CL[k]&&CL[k][0]==='#'?CL[k]:'#eee','stroke="#555"')+(k.includes('Hoodie')?P('M22 9q10-14 20 0l-10 9z','#8886'):''));
+const shirt=k=>{const c=CL[k]==='knit'?'#d9c4a0':CL[k]&&CL[k][0]==='#'?CL[k]:'#eee';return svg(`<defs><linearGradient id="fabric" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs><path d="M20 8L4 18l7 16 7-4v28h28V30l7 4 7-16L46 8q-12 10-26 0z" fill="${c}" stroke="#273044" stroke-width="1.5"/><path d="M20 8L4 18l7 16 7-4v28h28V30l7 4 7-16L46 8q-12 10-26 0z" fill="url(#fabric)"/><path d="M20 8q12 13 26 0" fill="none" stroke="#ffffff99" stroke-width="2"/><path d="M18 30v24m28-24v24M18 54q14 5 28 0" fill="none" stroke="#0004" stroke-width="1.5"/>${k.includes('Hoodie')?'<path d="M20 9q12-17 26 0l-13 12z" fill="#0002" stroke="#0005"/><path d="M26 44v10m14-10v10" stroke="#eee" stroke-width="1.5"/>':''}${k.includes('Strick')?'<path d="M18 20v33m5-33v33m5-33v33m5-33v33m5-33v33m5-33v33" stroke="#fff" stroke-opacity=".28"/>':''}<rect x="37" y="29" width="7" height="6" rx="1" fill="#fff9"/><text x="40.5" y="33.5" font-size="3" text-anchor="middle" fill="#333">MG</text>`)}
 $('closet').innerHTML='<div class="row"><button onclick="leave()">← Zurück</button></div><h3>Pullover und Shirts</h3><div class="grid">'+Object.keys(CL).map(k=>b(k,'c',PRICE[k],s.cloth===k,shirt(k))).join('')+'</div><h3>Kopf und Accessoires</h3><div class="grid">'+Object.keys(AC).map(k=>b(k,'a',AC[k][0],s.acc.includes(k),svg(AC[k][1],HATS.includes(k)?'150 -20 200 120':'150 0 200 300'))).join('')+'</div>'}
 function pick(k,type){const price=type==='c'?PRICE[k]:AC[k][0];if(price&&!s.own.includes(k)){if(s.coins<price)return;s.coins-=price;s.own.push(k)}const h=$('hero');h.className='';void h.offsetWidth;h.className='change';setTimeout(()=>{if(type==='c')s.cloth=k;else if(s.acc.includes(k))s.acc=s.acc.filter(x=>x!==k);else{const g=[HATS,['Brille','Sonnenbrille']].find(a=>a.includes(k))||[k];s.acc=[...s.acc.filter(x=>!g.includes(x)),k]}look();save();draw();items()},350)}
 function leave(){inCloset=false;document.querySelector('.app').classList.remove('closet');$('doors').style.display='none';$('closet').innerHTML='';$('hero').className='';go(s.room)}

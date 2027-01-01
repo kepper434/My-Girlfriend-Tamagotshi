@@ -228,4 +228,61 @@ st.classList.toggle('kit',r==='kitchen'&&!sleeping);st.classList.toggle('zz',sle
 if(wasS&&!sleeping){$('hero').animate([{scale:'1 .75',filter:'brightness(.4)'},{scale:'1.03 1.07'},{scale:'1 1',filter:'none'}],1400);const m=el('div',{id:'morning',textContent:'☀️ Guten Morgen!'});st.append(m);setTimeout(()=>m.remove(),1800)}wasS=sleeping};
 setInterval(()=>{if(sleeping&&s.needs.Energie<100){ch('Energie',1);save();draw()}},3000);
 go(ROOMS[s.room]?s.room:'living');sleeping=!!s.sleeping;if(sleeping){go0('bed');pose()}draw();
+</script>
+<style>
+/* Sky-Jump erhält ein deutlich größeres, zentriertes Spielfeld-Overlay */
+#modal:has(#card.skyjump){align-items:center;padding:env(safe-area-inset-top) 2vw env(safe-area-inset-bottom)}
+#card.skyjump{width:min(96vw,680px);max-width:680px;max-height:96dvh;border-radius:28px;padding:18px 14px calc(18px + env(safe-area-inset-bottom));overflow-y:auto}
+#card.skyjump canvas{width:min(92vw,68dvh);max-width:560px;max-height:72dvh;height:auto;aspect-ratio:3/4;object-fit:contain}
+#card.skyjump h3,#card.skyjump p{text-align:center}
+#acc.head-eat{transform-box:fill-box;transform-origin:50% 30%;animation:headEat .48s ease-in-out infinite alternate}
+#acc.head-drink{transform-box:fill-box;transform-origin:50% 30%;animation:headDrink .62s ease-in-out infinite alternate}
+@keyframes headEat{from{transform:rotate(-5deg) translateY(0)}to{transform:rotate(5deg) translateY(3px)}}
+@keyframes headDrink{from{transform:rotate(-8deg) translateY(0)}to{transform:rotate(8deg) translateY(-4px)}}
+</style>
+<script>
+/* Stabilitäts- und Animationskorrekturen */
+(function(){
+  const oldEarn=earn;
+  earn=function(n){
+    n=Number(n);
+    if(!Number.isFinite(n)||n<=0)return 0;
+    n=Math.floor(n);
+    s.coins=Math.max(0,Number(s.coins)||0);
+    s.coins+=n;
+    return n;
+  };
+  const oldOver=over;
+  over=function(g,score,coins){
+    stop();
+    s.high[g]=Math.max(s.high[g]||0,score);
+    coins=earn(Math.max(0,Math.floor(Number(coins)||0)));
+    ch('Spaß',15);xp(10);save();draw();
+    $('body').innerHTML=`<h2>${score} Punkte</h2><p>+${coins} Coins</p><div class="grid"><button onclick="${g}()">Nochmal</button><button onclick="games()">Alle Spiele</button></div>`;
+  };
+  const oldCanvas=canvas;
+  canvas=function(title,help){
+    const result=oldCanvas(title,help);
+    $('card').classList.toggle('skyjump',title==='Sky Jump');
+    return result;
+  };
+  const oldOpen=open_;
+  open_=function(h){
+    $('card').classList.remove('skyjump');
+    oldOpen(h);
+  };
+  const oldPlay=play;
+  play=function(k,ms){
+    const acc=$('acc');
+    if(acc){
+      acc.classList.remove('head-eat','head-drink');
+      void acc.getBoundingClientRect();
+      if(k==='eat')acc.classList.add('head-eat');
+      if(k==='drink')acc.classList.add('head-drink');
+      clearTimeout(window.__headwearTimer);
+      window.__headwearTimer=setTimeout(()=>acc.classList.remove('head-eat','head-drink'),ms||4000);
+    }
+    oldPlay(k,ms);
+  };
+})();
 </script></body></html>

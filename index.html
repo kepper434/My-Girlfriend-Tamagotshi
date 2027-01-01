@@ -35,7 +35,7 @@ html,body{overscroll-behavior:none}button{min-height:44px}#card{overscroll-behav
 #back{position:absolute;top:10px;left:10px;z-index:8;min-width:44px;min-height:44px;padding:8px 16px;border-radius:22px;background:#1a1530e6;color:#fff;border:1px solid #ffffff55}
 #card>button:first-child{position:sticky;top:0;z-index:6;display:block;min-width:44px;min-height:44px;margin:0 auto 8px 0;background:#2d2450;color:#fff}
 .soc .sh{position:sticky;top:0;z-index:6;flex-direction:row-reverse;justify-content:flex-end;gap:12px;background:#0d1830}
-#acc{overflow:visible}#hero,.stage.kit #hero{width:auto;height:91%;aspect-ratio:1;bottom:1%;clip-path:inset(-15% 20% 0)}.stage.kit #hero{left:34%}.closet #hero,.closet .stage.kit #hero{left:50%}.stage.zz:after,#prod{display:none!important}
+#acc{overflow:visible}#hero,.stage.kit #hero{width:auto;height:91%;aspect-ratio:1;bottom:1%;clip-path:inset(-15% 20% 0)}.stage.kit #hero{left:34%}.closet #hero,.closet .stage.kit #hero{left:50%}.stage.zz:after{display:none!important}
 
 .headright{display:flex;align-items:center;gap:7px}.headright #settingsBtn{width:42px;height:42px;padding:0;border-radius:14px;background:#ffffff20;font-size:20px}
 #authGate{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(120% 70% at 50% 0,#513477,#100d1d 75%);overflow:auto}
@@ -44,6 +44,38 @@ html,body{overscroll-behavior:none}button{min-height:44px}#card{overscroll-behav
 #authPanel input{display:block;width:100%;margin:10px 0;padding:14px 15px;border:1px solid #ffffff35;border-radius:14px;background:#ffffff12;color:white;font:inherit;outline:none;user-select:text;-webkit-user-select:text}
 #authPanel .authActions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}#authPanel button{min-height:48px}#authMsg{min-height:20px;color:#ffd3df;font-size:12px;margin-top:10px}
 #authNote{font-size:11px!important;color:#b9abc9!important;margin-top:18px}
+
+/* Stabilisierung: mobile Raumhöhe, Avatar-Sichtbarkeit und Overlay-Ebenen */
+.stage{
+  height:50dvh;
+  min-height:min(320px,42dvh);
+  max-height:560px;
+}
+#hero,.stage.kit #hero{
+  clip-path:none;
+}
+#prod{
+  display:none;
+  z-index:4;
+  pointer-events:none;
+}
+#stage #prod{pointer-events:none}
+#skyfull{
+  overflow:hidden;
+  min-height:100dvh;
+  min-height:100svh;
+}
+#skyfull canvas{
+  max-height:100%;
+  object-fit:contain;
+}
+@media (max-width:380px){
+  .needs{gap:3px;font-size:9px}
+  .ring{width:40px;height:40px}
+  .ring i{width:31px;height:31px}
+  #rooms{gap:4px}
+}
+
 </style></head><body><div id="authGate"><section id="authPanel"><div style="font-size:42px">🐾</div><h1>My Girlfriend Tamagotshi</h1><p id="authIntro">Melde dich an oder erstelle einen lokalen Spielaccount.</p><input id="authName" type="text" maxlength="20" autocomplete="username" placeholder="Spielername"><input id="authPass" type="password" minlength="4" autocomplete="current-password" placeholder="Passwort"><input id="authPassConfirm" type="password" minlength="4" autocomplete="new-password" placeholder="Passwort bestätigen (nur bei Registrierung)"><div class="authActions"><button type="button" class="on" onclick="loginAccount()">Anmelden</button><button type="button" onclick="registerAccount()">Registrieren</button></div><div id="authMsg" role="status"></div><p id="authNote">Offline-Konto: Benutzer und Spielstand werden nur in diesem Browser auf diesem Gerät gespeichert. Ohne Backup sind sie nicht auf andere Geräte übertragbar.</p></section></div><div class="app"><header><span>My Girlfriend Tamagotshi</span><span class="headright"><span>🪙 <span id="coins"></span> ⭐ <span id="level"></span></span><button id="settingsBtn" type="button" onclick="settingsMenu()" aria-label="Einstellungen">⚙️</button></span></header>
 <div class="stage" id="stage"><svg id="room" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"></svg><div id="hero"><canvas id="fig" width="420" height="420"></canvas><svg id="acc" viewBox="0 0 420 420"></svg></div><img id="scene" alt=""><img id="prod" alt=""><div id="doors"><i></i><i></i></div><button id="pet" onclick="petMenu()" aria-label="Zum Haustier"></button></div>
 <div class="row" id="rooms"></div><div id="closet"></div><div class="needs" id="needs"></div><div class="row" id="acts"></div></div>
